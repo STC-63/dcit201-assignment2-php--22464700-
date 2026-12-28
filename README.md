@@ -14,3 +14,30 @@ once the record is created, so it is readonly.
 Scores change when courses are added, so the array cannot be readonly. It is
 private so that scores can only be added through addScore(), which checks the
 course code, the score range and duplicates.
+
+
+## Question 2: Inheritance
+
+### $this->name and $this->sku
+SmartPhone can use $this->name because it is protected in Product, so child
+classes can access it, even two levels down. It cannot use $this->sku because
+$sku is private, so only code inside Product can access it. SmartPhone can
+still read the SKU by calling getSku().
+
+### Overriding getSku() in FoodItem
+
+```
+(php q2-inheritance/index.php
+PHP Fatal error:  Cannot override final method Product::getSku() in C:\Users\twums\Desktop\dcit201-assignment2-php--22464700-\q2-inheritance\FoodItem.php on line 28
+Stack trace:
+#0 C:\Users\twums\Desktop\dcit201-assignment2-php--22464700-\q2-inheritance\index.php(6): require_once()
+#1 {main}
+
+Fatal error: Cannot override final method Product::getSku() in C:\Users\twums\Desktop\dcit201-assignment2-php--22464700-\q2-inheritance\FoodItem.php on line 28
+Stack trace:
+#0 C:\Users\twums\Desktop\dcit201-assignment2-php--22464700-\q2-inheritance\index.php(6): require_once()
+#1 {main})
+```
+
+PHP rejects this because getSku() is declared final in Product. A final method
+cannot be overridden by any child class.
