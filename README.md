@@ -41,3 +41,15 @@ Stack trace:
 
 PHP rejects this because getSku() is declared final in Product. A final method
 cannot be overridden by any child class.
+## Question 3: Polymorphism
+
+### How checkout() gives different results
+checkout() accepts any PaymentMethod and calls getName() and getFee(). PHP
+runs the version belonging to the actual object, so each one returns its own
+name and fee, although the code in checkout() never changes.
+
+### Adding a gift voucher
+I would add a new class, GiftVoucher, that implements PaymentMethod and writes
+getName() and getFee(). I would then create a GiftVoucher object where I want
+to use it. I would not need to change checkout(), the interface or the other
+payment classes.
