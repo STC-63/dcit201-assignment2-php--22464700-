@@ -1,4 +1,87 @@
 # dcit201-assignment2-php--22464700-2
+a. 
+Twum Caleb Samuel
+22464700
+
+
+b.https://github.com/STC-63/dcit201-assignment2-php--22464700-.git 
+
+c. Encapsulation -  php q1-encapsulation/index.php
+ 
+ Inheritance - 
+  php q2-inheritance/index.php
+
+  Polymorphism -
+   php q3-polymorphism/index.php
+
+Abstraction - 
+php q4-abstraction/index.php
+
+
+d.outputs
+
+
+ Encapsulation - 
+ Add DCIT 201: true
+Add DCIT 203: true
+Add MATH 223: true
+Score above 100: false
+Duplicate course: false
+Bad course code: false
+Courses: 3
+Average: 73.67
+DCIT 201 grade: A
+DCIT 203 grade: B
+MATH 223 grade: C
+DCIT 205 grade: N/A
+Caught: Name cannot be empty
+Caught: Student ID must be exactly 8 digits
+Caught: Cannot access private property StudentRecord::$scores
+Caught: Cannot modify readonly property StudentRecord::$studentId
+
+Inheritance- 
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expires: 2027-06-30
+Fresh Milk 1L (FD-002) - GHS 25.00 | Expires: 2026-12-01
+Electric Kettle (EL-001) - GHS 150.00 | Warranty: 12 months
+Galaxy A15 (PH-001) - GHS 2,000.00 | Warranty: 24 months | Storage: 128 GB
+Rice expired: false
+Milk expired: true
+After discount: Galaxy A15 (PH-001) - GHS 1,800.00 | Warranty: 24 months | Storage: 128 GB
+Is a Product: true
+Parent: ElectronicItem
+Grandparent: Product
+
+
+Polymorphism -
+Amount: GHS 200.00 | Method: MTN Mobile Money | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 1234 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+Total fees: GHS 10.50
+Caught: Phone number must be 10 digits starting with 0
+
+Abstraction -
+Name,Student ID,Score
+Ama Mensah,22464701,85
+Kofi Boateng,22464702,72
+Esi Owusu,22464703,64
+Records: 3 | Generated on 2026-12-29
+
+# Lab Scores
+
+| Name | Student ID | Score |
+| --- | --- | --- |
+| Ama Mensah | 22464701 | 85 |
+| Kofi Boateng | 22464702 | 72 |
+| Esi Owusu | 22464703 | 64 |
+
+Records: 3 | Generated on 2026-12-29
+
+Saved: C:\Users\twums\Desktop\dcit201-assignment2-php--22464700-\q4-abstraction/output/lab-scores.csv
+Saved: C:\Users\twums\Desktop\dcit201-assignment2-php--22464700-\q4-abstraction/output/lab-scores.md
+Caught: Cannot instantiate abstract class ReportExporter
+
+e.
 ## Question 1: Encapsulation
 
 ### private and readonly
@@ -53,3 +136,21 @@ I would add a new class, GiftVoucher, that implements PaymentMethod and writes
 getName() and getFee(). I would then create a GiftVoucher object where I want
 to use it. I would not need to change checkout(), the interface or the other
 payment classes.
+
+## Question 4: Abstraction
+
+### Why export() is final but formatHeader() and formatRow() are abstract
+export() is final because every report follows the same steps: header, rows,
+footer. No subclass should change that order. formatHeader() and formatRow()
+are abstract because each format writes them differently, so every exporter
+must supply its own.
+
+### Interface, abstract class and trait
+The Exportable interface says what an exporter can do: export data and give a
+file extension. saveReport() depends only on this.
+
+The ReportExporter abstract class holds what the exporters share: the title,
+date, footer and export steps. It cannot be instantiated.
+
+The Timestampable trait is reusable code, stamp(), that any class can include,
+even one that is not a report exporter.
